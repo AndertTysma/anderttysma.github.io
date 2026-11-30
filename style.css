@@ -176,6 +176,12 @@ figure.entry { margin-bottom: 2rem; }
 .releases a:hover { color: var(--ink-dim); border-color: transparent; }
 
 .contact p + p { margin-top: 1.4rem; }
+/* whole block (label + address) is one clickable mail link */
+.content p a.contact-link { display: inline-block; border-bottom: 0; }
+.contact-link .addr { border-bottom: 1px solid var(--line); transition: border-color .2s; }
+.contact-link:hover { color: var(--ink-dim); }
+.contact-link:hover .addr { border-color: transparent; }
+
 
 /* ---------- SMALL SCREENS ---------- */
 @media (max-width: 720px) {
