@@ -185,17 +185,31 @@ figure.entry { margin-bottom: 2rem; }
 
 /* ---------- SMALL SCREENS ---------- */
 @media (max-width: 720px) {
-  :root { --left: 1.4rem; --top: 2rem; }
+  /* Mobile: name on top, menu as two compact rows instead of a tall list */
+  :root { --left: 1.25rem; --top: 1.5rem; }
   .site { grid-template-columns: 1fr; align-content: start; }
-  .side { position: static; height: auto; padding: var(--top) var(--left) 0; }
-  .name { margin-bottom: 1.6rem; }
-  .side ul + ul { margin-top: 1.2rem; }
-  .content { padding: 2.6rem var(--left) 4rem; }
-  .home-logo { margin-top: 0.5rem; width: 105px; }
-  .side--home { padding-top: var(--top); }
-  .home-hero { position: static; padding: 2rem 0; }
-  .home-hero .home-logo { width: 315px; max-width: 80vw; }
-  .home-hero .home-logo svg { max-height: 60vh; }
-  .home-name { margin-top: 1.8rem; }
-  .home-name { font-size: min(43px, 4.93vh, 9.5vw); }
+  .side { position: static; height: auto; overflow: visible; padding: var(--top) var(--left) 0; }
+  .name { font-size: 1.75rem; margin-bottom: 0.9rem; }
+  .side ul { display: flex; flex-wrap: wrap; gap: 0.15rem 0.95rem; font-size: 16px; }
+  .side ul + ul { margin-top: 0.35rem; }
+  .side li a { padding: 0.2rem 0; }          /* bigger tap targets */
+  .content { padding: 2.2rem var(--left) 3.5rem; }
+
+  /* Home: centred menu, logo + name centred in the rest of the screen */
+  .side--home { padding-top: var(--top); text-align: center; }
+  .side--home ul { justify-content: center; }
+  .home-hero {
+    position: static;
+    min-height: calc(100svh - 6.5rem);
+    padding: 1.5rem 0 2.5rem;
+    justify-content: center;
+  }
+  .home-hero .home-logo { width: min(62vw, 33svh); max-width: none; }
+  .home-hero .home-logo svg { width: 100%; max-height: none; }
+  .home-name { margin-top: 1.6rem; font-size: min(8.6vw, 4.6svh); }
+
+  /* Live dates: date | venue, extra note (support / with …) under the venue */
+  .dates li { grid-template-columns: 6.3em minmax(0, 1fr); gap: 0.1rem 0.8rem; }
+  .dates li > :nth-child(3):not(:empty) { grid-column: 2; font-size: 0.9em; font-style: italic; }
+  .dates li > :nth-child(3):empty { display: none; }
 }
