@@ -184,24 +184,31 @@ figure.entry { margin-bottom: 2rem; }
 
 
 /* ---------- SMALL SCREENS ---------- */
+/* no extra empty space after the last item on a page */
+.content > :last-child { margin-bottom: 0; }
+
 @media (max-width: 720px) {
   /* Mobile: name on top, menu as two compact rows instead of a tall list */
   :root { --left: 1.25rem; --top: 1.5rem; }
-  .site { grid-template-columns: 1fr; align-content: start; }
+  /* no forced full-screen height on phones: page is exactly as tall as its content */
+  .site { grid-template-columns: 1fr; align-content: start; min-height: 0; }
+  /* Home: menu + logo fill exactly one screen, nothing to scroll */
+  .site:has(.content--home) { display: flex; flex-direction: column; height: 100svh; min-height: 0; overflow: hidden; }
+  .content--home { flex: 1; display: flex; flex-direction: column; min-height: 0; padding-top: 0; padding-bottom: 0; }
   .side { position: static; height: auto; overflow: visible; padding: var(--top) var(--left) 0; }
   .name { font-size: 1.75rem; margin-bottom: 0.9rem; }
   .side ul { display: flex; flex-wrap: wrap; gap: 0.15rem 0.95rem; font-size: 16px; }
   .side ul + ul { margin-top: 0.35rem; }
   .side li a { padding: 0.2rem 0; }          /* bigger tap targets */
-  .content { padding: 2.2rem var(--left) 3.5rem; }
+  .content { padding: 2.2rem var(--left) 2.5rem; }
 
   /* Home: centred menu, logo + name centred in the rest of the screen */
-  .side--home { padding-top: var(--top); text-align: center; }
+  .side--home { padding-top: var(--top); text-align: center; align-self: stretch; }
   .side--home ul { justify-content: center; }
   .home-hero {
     position: static;
-    min-height: calc(100svh - 6.5rem);
-    padding: 1.5rem 0 2.5rem;
+    flex: 1;
+    padding: 1rem 0 2rem;
     justify-content: center;
   }
   .home-hero .home-logo { width: min(62vw, 33svh); max-width: none; }
