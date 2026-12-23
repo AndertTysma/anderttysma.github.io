@@ -131,6 +131,7 @@ h2 a:hover, .content p a:hover, .dates a:hover, .shop a:hover {
 .placeholder { color: var(--ink-dim); font-style: italic; }
 
 .player { display: block; width: 100%; max-width: 560px; height: 352px; border: 0; border-radius: 12px; }
+.player--bandcamp { max-width: 350px; height: 470px; border-radius: 0; }
 .video  { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
 figure.entry { margin-bottom: 2rem; }
 .portrait { display: block; width: 100%; max-width: 560px; height: auto; }
